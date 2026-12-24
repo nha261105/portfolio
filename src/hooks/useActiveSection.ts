@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react';
 
 /** Returns the id of the section currently under the sticky topbar. */
-export const useActiveSection = (ids: string[]) => {
+export const useActiveSection = <T extends string>(ids: T[]) => {
   const [active, setActive] = useState(ids[0]);
 
   useEffect(() => {
-    const onScroll = () => {
-      const atBottom =
-        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
       if (atBottom) {
         setActive(ids[ids.length - 1]);
         return;
@@ -21,12 +22,16 @@ export const useActiveSection = (ids: string[]) => {
       }
       setActive(current);
     };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
+    const schedule = () => {
+      frame ||= requestAnimationFrame(update);
+    };
+    schedule();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
     return () => {
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
     };
   }, [ids]);
 

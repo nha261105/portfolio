@@ -1,177 +1,140 @@
-import { useState } from 'react';
 import type { ReactNode } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
-import { FiChevronDown, FiDownload, FiMail, FiMapPin } from 'react-icons/fi';
 import clsx from 'clsx';
-import { personalInfo } from '../../constants/data';
-import { cardClass } from '../ui/card';
-import { easeOut, fadeUp, staggerContainer } from '../../lib/motion';
-import ThemeToggle from './ThemeToggle';
-import LanguageToggle from './LanguageToggle';
+import { FiBriefcase, FiCopy, FiDownload, FiMail, FiMapPin } from 'react-icons/fi';
+import { experience, personalInfo } from '../../constants/data';
+import { useClock } from '../../hooks/useClock';
 import { useLang } from '../../i18n/context';
-import type { Text } from '../../i18n/types';
+import { copyEmail } from '../../lib/actions';
+import { scrollToSection } from '../../lib/scroll';
+import { cardClass } from '../ui/card';
+import SocialLinks from '../ui/SocialLinks';
+import LanguageToggle from './LanguageToggle';
+import SearchButton from './SearchButton';
+import ThemeToggle from './ThemeToggle';
 
-const contactItems: { key: 'email' | 'location'; icon: ReactNode; value: Text; href?: string }[] = [
-  { key: 'email', icon: <FiMail size={17} />, value: personalInfo.email, href: `mailto:${personalInfo.email}` },
-  { key: 'location', icon: <FiMapPin size={17} />, value: personalInfo.location },
-];
+const Row = ({ icon, label, children, action }: { icon: ReactNode; label: string; children: ReactNode; action?: ReactNode }) => (
+  <li className="flex items-center gap-3.5 min-w-0">
+    <span aria-hidden className="w-10 h-10 rounded-xl bg-accent-soft text-accent flex items-center justify-center shrink-0">
+      {icon}
+    </span>
+    <div className="min-w-0 flex-1">
+      <p className="text-xs text-subtle">{label}</p>
+      <div className="text-sm text-fg leading-snug">{children}</div>
+    </div>
+    {action}
+  </li>
+);
 
-const socials = [
-  { label: 'LinkedIn', href: personalInfo.linkedin, icon: <i className="ci ci-linkedin ci-lg" aria-hidden /> },
-  {
-    label: 'GitHub',
-    href: personalInfo.github,
-    icon: (
-      <>
-        <i className="ci ci-github-light ci-lg hidden dark:inline-block" aria-hidden />
-        <i className="ci ci-github ci-lg dark:hidden" aria-hidden />
-      </>
-    ),
-  },
-  { label: 'Discord', href: personalInfo.discord, icon: <i className="ci ci-discord ci-lg" aria-hidden /> },
-];
-
-const Details = () => {
-  const { t, ui } = useLang();
+const DownloadCv = ({ className }: { className?: string }) => {
+  const { ui } = useLang();
   return (
-  <motion.div variants={staggerContainer(0.06, 0.25)} initial="hidden" animate="show">
-    <motion.div variants={fadeUp} className="my-6 h-px bg-line" />
-    <ul className="space-y-4">
-      {contactItems.map((item) => (
-        <motion.li key={item.key} variants={fadeUp} className="group flex items-center gap-3.5 min-w-0">
-          <span
-            className="w-10 h-10 rounded-xl bg-accent-soft text-accent flex items-center justify-center shrink-0"
-          >
-            {item.icon}
-          </span>
-          <div className="min-w-0 text-left">
-            <p className="text-xs text-subtle">{ui.sidebar[item.key]}</p>
-            {item.href ? (
-              <a
-                href={item.href}
-                target={item.href.startsWith('http') ? '_blank' : undefined}
-                rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                className="block text-sm text-fg truncate hover:text-accent transition-colors"
-              >
-                {t(item.value)}
-              </a>
-            ) : (
-              <p className="text-sm text-fg leading-snug">{t(item.value)}</p>
-            )}
-          </div>
-        </motion.li>
-      ))}
-    </ul>
-    <motion.div variants={fadeUp} className="my-6 h-px bg-line" />
-    <motion.div variants={fadeUp} className="flex items-center justify-center gap-2">
-      {socials.map((s) => (
-        <motion.a
-          key={s.label}
-          href={s.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={s.label}
-          title={s.label}
-          className="w-10 h-10 flex items-center justify-center rounded-xl border border-line bg-surface-2 hover:border-accent/50 transition-colors"
-        >
-          {s.icon}
-        </motion.a>
-      ))}
-    </motion.div>
-    <motion.a
-      variants={fadeUp}
+    <a
       href={personalInfo.resume}
-      download
-      className="group mt-6 flex items-center justify-center gap-2 w-full px-4 py-3 rounded-xl bg-cta text-cta-fg
-                 font-medium hover:bg-cta-hover transition-colors"
+      download="CV_Nguyen_Hoang_Anh.pdf"
+      className={clsx(
+        'group flex items-center justify-center gap-2 h-11 lg:h-12 px-2 lg:px-4 rounded-xl whitespace-nowrap bg-cta text-cta-fg font-medium',
+        'hover:bg-cta-hover transition-[background-color,transform] duration-200 active:scale-[0.98]',
+        className
+      )}
     >
-      <FiDownload size={17} className="transition-transform duration-300 group-hover:translate-y-0.5" /> {ui.sidebar.downloadCv}
-    </motion.a>
-  </motion.div>
+      <FiDownload size={17} aria-hidden className="max-[359px]:hidden transition-transform duration-300 group-hover:translate-y-0.5" />
+      {ui.sidebar.downloadCv}
+    </a>
   );
 };
 
-/** Profile card: sticky on desktop, collapsible on mobile. */
-const Sidebar = () => {
-  const [open, setOpen] = useState(false);
-  const { ui } = useLang();
+/** Contact rows. The clock tells a recruiter in another time zone whether I am likely to be awake. */
+const Details = () => {
+  const { t, ui } = useLang();
+  const time = useClock();
+  const link = 'hover:text-accent transition-colors';
 
   return (
-    <motion.aside
-      initial={{ opacity: 0, x: -24 }}
-      animate={{ opacity: 1, x: 0 }}
-      transition={{ duration: 0.6, ease: easeOut }}
-      className={clsx(cardClass, 'relative p-5 sm:p-6 lg:p-7 lg:sticky lg:top-6')}
-    >
-      <div className="flex lg:flex-col items-center gap-4 lg:gap-5 lg:text-center">
-        {/* Avatar with a slowly rotating gradient ring */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ type: 'spring', stiffness: 220, damping: 20, delay: 0.1 }}
-          className="relative w-20 h-20 sm:w-24 sm:h-24 lg:w-36 lg:h-36 rounded-2xl lg:rounded-3xl p-[3px] overflow-hidden shrink-0 bg-accent-soft ring-1 ring-line"
-        >
-          <div className="relative w-full h-full rounded-[13px] lg:rounded-[21px] overflow-hidden bg-surface-2">
-            <img src={personalInfo.avatar} alt={personalInfo.name} className="w-full h-full object-cover" />
-          </div>
-        </motion.div>
-
-        <motion.div
-          variants={staggerContainer(0.08, 0.2)}
-          initial="hidden"
-          animate="show"
-          className="min-w-0 flex-1 lg:flex-none pr-11 lg:pr-0"
-        >
-          <motion.h1 variants={fadeUp} className="text-xl sm:text-2xl font-bold text-fg">
-            <span className="block">{personalInfo.name}</span>
-            <span className="block mt-0.5 text-sm font-medium text-muted">{personalInfo.nickname}</span>
-          </motion.h1>
-          <motion.span
-            variants={fadeUp}
-            className="inline-flex mt-3 px-3 py-1 rounded-lg bg-accent-soft text-accent text-xs font-medium"
+    <ul className="space-y-3.5">
+      <Row icon={<FiBriefcase size={17} />} label={ui.sidebar.workingAt}>
+        <button type="button" onClick={() => scrollToSection('experience')} className={link}>
+          {experience[0].company}
+        </button>
+      </Row>
+      <Row
+        icon={<FiMail size={17} />}
+        label={ui.sidebar.email}
+        action={
+          <button
+            type="button"
+            onClick={() => copyEmail(ui.contact.copied)}
+            aria-label={ui.contact.copyEmail}
+            title={ui.contact.copyEmail}
+            className="w-9 h-9 -mr-1.5 flex items-center justify-center rounded-lg text-subtle hover:text-accent hover:bg-accent-soft transition-colors shrink-0"
           >
-            {personalInfo.role}
-          </motion.span>
-          {/* On mobile the topbar only holds the section tabs */}
-          <motion.div variants={fadeUp} className="flex items-center gap-1.5 mt-3 lg:hidden">
-            <LanguageToggle />
-            <ThemeToggle />
-          </motion.div>
-        </motion.div>
-      </div>
-
-      {/* Mobile: expand / collapse details */}
-      <motion.button
-        type="button"
-        onClick={() => setOpen((o) => !o)}
-        whileTap={{ scale: 0.9 }}
-        aria-expanded={open}
-        aria-controls="sidebar-details"
-        aria-label={open ? ui.sidebar.hideContacts : ui.sidebar.showContacts}
-        className="lg:hidden absolute top-4 right-4 w-9 h-9 flex items-center justify-center rounded-xl
-                   border border-line bg-surface-2 text-accent"
+            <FiCopy size={15} aria-hidden />
+          </button>
+        }
       >
-        <FiChevronDown className={clsx('transition-transform duration-300', open && 'rotate-180')} />
-      </motion.button>
+        <a href={`mailto:${personalInfo.email}`} className={clsx(link, 'block truncate')}>
+          {personalInfo.email}
+        </a>
+      </Row>
+      <Row icon={<FiMapPin size={17} />} label={`${ui.sidebar.location} · ${time} ${ui.sidebar.localTime}`}>
+        {t(personalInfo.location)}
+      </Row>
+    </ul>
+  );
+};
 
-      <div className="hidden lg:block">
-        <Details />
+/** Profile card: sticky beside the content on desktop, a compact header on phones. */
+const Sidebar = () => {
+  const { ui } = useLang();
+  return (
+  <aside className={clsx(cardClass, 'rise p-5 lg:p-7 lg:sticky lg:top-6 lg:max-h-[calc(100dvh-3rem)] lg:overflow-y-auto [scrollbar-width:thin]')}>
+    <div className="flex lg:flex-col items-center gap-4 lg:gap-5 lg:text-center">
+      <img
+        src={personalInfo.avatar}
+        alt={personalInfo.name}
+        width={432}
+        height={432}
+        className="w-[5.5rem] h-[5.5rem] sm:w-24 sm:h-24 lg:w-36 lg:h-36 rounded-2xl lg:rounded-3xl object-cover shrink-0 ring-1 ring-line-strong"
+      />
+      <div className="min-w-0 flex-1 lg:flex-none">
+        <h1 className="text-[1.3125rem] leading-tight sm:text-2xl font-bold text-fg">{personalInfo.name}</h1>
+        <p className="mt-1.5 text-[0.9375rem] text-muted">
+          {personalInfo.nickname}
+          <span aria-hidden className="text-subtle"> · </span>
+          <span className="font-medium text-accent">{personalInfo.role}</span>
+        </p>
       </div>
-      <AnimatePresence initial={false}>
-        {open && (
-          <motion.div
-            id="sidebar-details"
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.3, ease: easeOut }}
-            className="lg:hidden overflow-hidden"
-          >
-            <Details />
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </motion.aside>
+    </div>
+
+    {/* Phones: everything a recruiter needs is one tap away, nothing is folded */}
+    <div className="lg:hidden mt-5 space-y-3">
+      <div className="flex gap-2">
+        <DownloadCv className="flex-1" />
+        <SocialLinks />
+      </div>
+      <div className="flex items-center justify-between gap-2 border-t border-line pt-3">
+        <a
+          href={`mailto:${personalInfo.email}`}
+          className="min-w-0 h-11 inline-flex items-center gap-2 px-1 text-sm font-medium text-fg hover:text-accent transition-colors"
+        >
+          <FiMail size={16} aria-hidden className="text-accent shrink-0" />
+          {ui.contact.sayHello}
+        </a>
+        <div className="flex items-center gap-1.5">
+          <span className="hidden sm:block"><SearchButton /></span>
+          <LanguageToggle />
+          <ThemeToggle />
+        </div>
+      </div>
+    </div>
+
+    <div className="hidden lg:block">
+      <div className="my-6 h-px bg-line" />
+      <Details />
+      <div className="my-6 h-px bg-line" />
+      <SocialLinks className="justify-center" />
+      <DownloadCv className="mt-5" />
+    </div>
+  </aside>
   );
 };
 

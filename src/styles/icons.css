@@ -42,6 +42,11 @@
   filter: invert(1);
 }
 
+/* LinkedIn's blue is too dark on the dark surface (the navy Contact card has white buttons) */
+[data-theme="dark"] .ci-linkedin:not(.on-field *) {
+  filter: brightness(1.45);
+}
+
 /* Added 2026-11-25 for the CV-aligned tech stack (same source and commit as above) */
 .ci-typescript{content:url("/icons/typescript.svg")}
 .ci-nodejs{content:url("/icons/nodejs.svg")}

@@ -7,48 +7,74 @@
    Design tokens
    All colours live here as CSS variables so both themes share one
    set of utility classes (bg-bg, bg-surface, text-fg, text-muted …).
+
+   Black and white, with two colours that each have one job:
+     navy (accent) = interactive, current, working
+     wine          = the problem, the "before", what was rejected
 ------------------------------------------------------------------- */
 :root,
 :root[data-theme="dark"] {
-  /* black + white, navy accent (lightened so it stays readable on black) */
-  --bg: #0b0c0f;
-  --surface: #131519;
-  --surface-2: #1a1d23;
-  --line: rgb(255 255 255 / 0.07);
-  --line-strong: rgb(255 255 255 / 0.14);
-  --fg: #f3f4f6;
-  --muted: #a7adb9;
-  --subtle: #7e8492;
-  --accent: #8fa8dc;
-  --accent-hover: #abbfe7;
-  --accent-fg: #0b1426;
-  --cta: #24437a;
-  --cta-hover: #2d5293;
+  --bg: #0a0b0e;
+  --surface: #12141a;
+  --surface-2: #1a1d25;
+  --line: rgb(255 255 255 / 0.08);
+  --line-strong: rgb(255 255 255 / 0.17);
+  --fg: #f2f4f8;
+  --muted: #adb3c0;
+  --subtle: #888e9c;
+  --accent: #93b0ec;
+  --accent-hover: #b3c8f4;
+  --accent-soft: rgb(147 176 236 / 0.13);
+  --cta: #2b4f90;
+  --cta-hover: #345ca4;
   --cta-fg: #ffffff;
-  --accent-soft: rgb(143 168 220 / 0.12);
-  --glow: rgb(143 168 220 / 0.12);
+  --wine: #ee93ab;
+  --wine-soft: rgb(238 147 171 / 0.14);
+  --glow: rgb(74 112 188 / 0.16);
+  --card-shadow: inset 0 1px 0 rgb(255 255 255 / 0.045), 0 24px 48px -32px rgb(0 0 0 / 0.8);
+
+  /* Navy field: the scene in About and the Contact card */
+  --field: #15294d;
+  --field-2: #0d1930;
   color-scheme: dark;
 }
 
 :root[data-theme="light"] {
-  /* white + near-black, navy accent */
-  --bg: #f4f5f7;
+  --bg: #f3f4f6;
   --surface: #ffffff;
-  --surface-2: #f4f5f8;
-  --line: rgb(11 18 36 / 0.08);
-  --line-strong: rgb(11 18 36 / 0.16);
-  --fg: #0d1017;
-  --muted: #4a5060;
-  --subtle: #6b7180;
-  --accent: #1f3a68;
-  --accent-hover: #162c52;
-  --accent-fg: #ffffff;
-  --cta: #1f3a68;
-  --cta-hover: #162c52;
+  --surface-2: #f4f6f9;
+  --line: rgb(11 18 36 / 0.09);
+  --line-strong: rgb(11 18 36 / 0.2);
+  --fg: #0c0f16;
+  --muted: #474d5c;
+  --subtle: #656b7a;
+  --accent: #1e3a6e;
+  --accent-hover: #142a54;
+  --accent-soft: rgb(30 58 110 / 0.08);
+  --cta: #1e3a6e;
+  --cta-hover: #142a54;
   --cta-fg: #ffffff;
-  --accent-soft: rgb(31 58 104 / 0.08);
-  --glow: rgb(31 58 104 / 0.08);
+  --wine: #8c1d3c;
+  --wine-soft: rgb(140 29 60 / 0.08);
+  --glow: rgb(30 58 110 / 0.07);
+  --card-shadow: 0 1px 2px rgb(12 15 22 / 0.04), 0 18px 40px -28px rgb(12 15 22 / 0.22);
+
+  --field: #1f3f78;
+  --field-2: #132a55;
   color-scheme: light;
+}
+
+/* Inks used on the navy field; the same in both themes */
+:root {
+  --on-field: #ffffff;
+  --on-field-muted: #c3d1ec;
+  --on-field-line: rgb(255 255 255 / 0.18);
+  --face: #eaf0fb;
+  --shade: #b4c6e8;
+  --deep: #6283bd;
+  --field-ink: #14294f;
+  --field-wine: #ff9db4;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @theme inline {
@@ -62,39 +88,58 @@
   --color-subtle: var(--subtle);
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
-  --color-accent-fg: var(--accent-fg);
   --color-accent-soft: var(--accent-soft);
   --color-cta: var(--cta);
   --color-cta-hover: var(--cta-hover);
   --color-cta-fg: var(--cta-fg);
-  --color-glow: var(--glow);
+  --color-wine: var(--wine);
+  --color-wine-soft: var(--wine-soft);
+  --color-on-field: var(--on-field);
+  --color-on-field-muted: var(--on-field-muted);
+  --color-on-field-line: var(--on-field-line);
+  --color-field-ink: var(--field-ink);
 
-  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-display: "Bricolage Grotesque", "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "Fira Code", monospace;
+  --shadow-card: var(--card-shadow);
+
+  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", "Bricolage Grotesque", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, "Fira Code", monospace;
 }
 
 @layer base {
   html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 5rem; /* keep section titles clear of the fixed navbar */
+    scroll-padding-top: 5.5rem; /* keep section titles clear of the sticky topbar */
+    scrollbar-gutter: stable; /* opening a dialog must not shift the page */
+    scrollbar-color: var(--line-strong) transparent;
+  }
+
+  html:has(dialog[open]) {
+    overflow: hidden;
+    background: color-mix(in srgb, var(--bg) 34%, #05070c); /* the empty scrollbar strip dims with the page */
   }
 
   body {
-    @apply bg-bg text-fg font-sans antialiased;
-    transition: background-color 0.3s ease, color 0.3s ease;
+    @apply bg-bg text-fg font-sans antialiased min-h-dvh;
   }
 
   /* Headings use the display face; body text stays in Inter */
   h1, h2, h3 {
     font-family: var(--font-display);
-    letter-spacing: -0.02em;
+    letter-spacing: -0.015em;
     text-wrap: balance;
   }
 
+  p, li {
+    text-wrap: pretty;
+  }
+
+  button, summary {
+    cursor: pointer;
+  }
+
   ::selection {
-    background: var(--accent-soft);
-    color: var(--fg);
+    background: var(--cta);
+    color: #fff;
   }
 
   :focus-visible {
@@ -102,31 +147,105 @@
     outline-offset: 2px;
     border-radius: 6px;
   }
-}
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+  .on-field :focus-visible {
+    outline-color: #fff;
   }
 }
 
-::-webkit-scrollbar { width: 10px; }
-::-webkit-scrollbar-track { background: var(--bg); }
-::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 5px; }
-::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+/* Soft navy light from the top left of the page */
+.page-light {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 900px;
+  background: radial-gradient(1100px 620px at 12% -12%, var(--glow), transparent 70%);
+  pointer-events: none;
+}
+
+.field {
+  color: var(--on-field);
+  background: linear-gradient(155deg, var(--field), var(--field-2));
+}
 
 /* ------------------------------------------------------------------
-   Motion helpers
+   Motion
 ------------------------------------------------------------------- */
-@theme {
-  --animate-spin-slow: spin 6s linear infinite;
-  --animate-blob: blob 22s ease-in-out infinite;
 
-  @keyframes blob {
-    0%, 100% { transform: translate(0, 0) scale(1); }
-    33%      { transform: translate(60px, -40px) scale(1.1); }
-    66%      { transform: translate(-40px, 30px) scale(0.95); }
-  }
+/* Fades in once when scrolled into view (see lib/motion.ts); stagger with style="--i: 2" */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.5s ease-out calc(var(--i, 0) * 60ms),
+    transform 0.6s var(--ease) calc(var(--i, 0) * 60ms);
+}
+.reveal[data-shown] {
+  opacity: 1;
+  transform: none;
+}
+
+/* The timeline's line draws downwards */
+.reveal-line {
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 1.4s var(--ease);
+}
+.reveal-line[data-shown] {
+  transform: none;
+}
+
+/* Sliding highlight, positioned by hooks/usePill.ts */
+.pill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: var(--pill-w, 0);
+  transform: translateX(var(--pill-x, 0));
+  transition: transform 0.38s var(--ease), width 0.38s var(--ease);
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(8px); }
+}
+.rise {
+  animation: rise 0.4s var(--ease) both;
+}
+
+@keyframes slide-from {
+  from { opacity: 0; transform: translateX(var(--from, 24px)); }
+}
+.slide-from {
+  animation: slide-from 0.35s var(--ease) both;
+}
+
+@keyframes ping-soft {
+  70%, 100% { transform: scale(2.6); opacity: 0; }
+}
+.ping-soft {
+  animation: ping-soft 2.4s ease-out infinite;
+}
+
+/* Diagrams: dashes travel along each edge to show the direction of the data */
+@keyframes diagram-flow {
+  to { stroke-dashoffset: -36; }
+}
+.diagram-flow {
+  animation: diagram-flow 1.5s linear infinite;
+}
+
+/* Project rows: a packet runs through the pipeline while the row is hovered */
+@keyframes hop {
+  from { left: -3px; opacity: 0; }
+  20%, 80% { opacity: 1; }
+  to { left: calc(100% - 3px); opacity: 0; }
+}
+.hop {
+  opacity: 0;
+}
+.group:hover .hop,
+.group:has(:focus-visible) .hop {
+  animation: hop 1.1s linear calc(var(--i, 0) * 180ms) infinite;
 }
 
 /* Theme switch: the new theme is revealed by a clip-path circle (see useTheme) */
@@ -140,20 +259,78 @@
   transition: none !important;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .animate-blob,
-  .animate-spin-slow {
-    animation: none;
+/* Language switch: a quick cross-fade instead of every label jumping */
+.lang-switching::view-transition-old(root) {
+  animation: fade-out 0.16s ease-in both;
+}
+.lang-switching::view-transition-new(root) {
+  animation: fade-in 0.24s ease-out both;
+}
+@keyframes fade-out { to { opacity: 0; } }
+@keyframes fade-in { from { opacity: 0; } }
+
+/* ------------------------------------------------------------------
+   Dialogs (native <dialog>): .dlg is shared, .sheet is a bottom sheet on phones
+------------------------------------------------------------------- */
+.dlg {
+  --off: translateY(18px) scale(0.985);
+  opacity: 0;
+  transform: var(--off);
+  transition:
+    opacity 0.22s ease-out,
+    transform 0.36s var(--ease),
+    overlay 0.36s allow-discrete,
+    display 0.36s allow-discrete;
+}
+.dlg[open] {
+  opacity: 1;
+  transform: none;
+}
+.dlg::backdrop {
+  background: rgb(5 7 12 / 0);
+  transition:
+    background-color 0.3s ease-out,
+    overlay 0.36s allow-discrete,
+    display 0.36s allow-discrete;
+}
+.dlg[open]::backdrop {
+  background: rgb(5 7 12 / 0.66);
+}
+@starting-style {
+  .dlg[open] {
+    opacity: 0;
+    transform: var(--off);
+  }
+  .dlg[open]::backdrop {
+    background: rgb(5 7 12 / 0);
+  }
+}
+@media (max-width: 639px) {
+  .sheet {
+    --off: translateY(100%);
   }
 }
 
-/* Architecture diagrams: dashes travel along each edge to show data flow */
-@keyframes diagram-flow {
-  to { stroke-dashoffset: -36; }
-}
-.diagram-flow {
-  animation: diagram-flow 1.6s linear infinite;
-}
 @media (prefers-reduced-motion: reduce) {
-  .diagram-flow { animation: none; }
+  *,
+  *::before,
+  *::after,
+  *::backdrop {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+  .reveal,
+  .reveal-line {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media print {
+  .reveal,
+  .reveal-line {
+    opacity: 1;
+    transform: none;
+  }
 }

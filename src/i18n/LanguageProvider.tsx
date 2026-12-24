@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
+import { flushSync } from 'react-dom';
+import { prefersReducedMotion } from '../lib/motion';
 import { LanguageContext } from './context';
 import { translate } from './types';
 import type { Lang, Text } from './types';
@@ -25,11 +27,19 @@ const LanguageProvider = ({ children }: { children: ReactNode }) => {
   }, [lang]);
 
   const setLang = useCallback((next: Lang) => {
-    setLangState(next);
+    if (document.startViewTransition && !prefersReducedMotion()) {
+      const root = document.documentElement;
+      root.classList.add('lang-switching');
+      document
+        .startViewTransition(() => flushSync(() => setLangState(next)))
+        .finished.finally(() => root.classList.remove('lang-switching'));
+    } else {
+      setLangState(next);
+    }
     try {
       localStorage.setItem(STORAGE_KEY, next);
     } catch {
-      /* storage unavailable — choice lasts for this visit */
+      /* storage unavailable: the choice lasts for this visit */
     }
   }, []);
 

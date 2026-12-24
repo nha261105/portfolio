@@ -1,22 +1,23 @@
-import type { Variants } from 'framer-motion';
+export const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/** Smooth "ease-out-quint" curve used across the site. */
-export const easeOut = [0.22, 1, 0.36, 1] as const;
+let observer: IntersectionObserver | null = null;
 
-export const staggerContainer = (stagger = 0.07, delayChildren = 0): Variants => ({
-  hidden: {},
-  show: { transition: { staggerChildren: stagger, delayChildren } },
-});
+const revealObserver = () =>
+  (observer ??= new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.setAttribute('data-shown', '');
+        observer?.unobserve(entry.target);
+      }
+    },
+    { rootMargin: '0px 0px -6% 0px' }
+  ));
 
-export const fadeUp: Variants = {
-  hidden: { opacity: 0, y: 18 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: easeOut } },
+/** Ref callback: the element (class "reveal") fades in once, the first time it scrolls into view. */
+export const reveal = (el: Element | null) => {
+  if (!el) return;
+  const io = revealObserver();
+  io.observe(el);
+  return () => io.unobserve(el);
 };
-
-export const popIn: Variants = {
-  hidden: { opacity: 0, scale: 0.85, y: 6 },
-  show: { opacity: 1, scale: 1, y: 0, transition: { type: 'spring', stiffness: 380, damping: 26 } },
-};
-
-/** Shared viewport settings: animate once, when a bit of the element is visible. */
-export const inView = { once: true, amount: 0.15 } as const;

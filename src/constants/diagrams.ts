@@ -1,5 +1,5 @@
 /**
- * Architecture diagrams for the project modal / cards, drawn as SVG by ui/ArchitectureDiagram.
+ * Architecture diagrams for the project case studies, drawn as SVG by ui/ArchitectureDiagram.
  * Coordinates are in the diagram's own viewBox. Based on each project's repository.
  */
 export interface DiagramNode {
@@ -61,8 +61,8 @@ export const smartDocDiagram: DiagramSpec = {
   height: 262,
   nodes: [
     { id: 'docs', label: 'Documents', sub: 'PDF · DOCX', x: 20, y: 24, w: 115 },
-    { id: 'chunk', label: 'Chunking', sub: 'recursive splitter', x: 195, y: 24, w: 125 },
-    { id: 'embed', label: 'Embeddings', sub: 'multilingual mpnet', x: 380, y: 24, w: 130 },
+    { id: 'chunk', label: 'Chunking', sub: 'recursive splitter', x: 188, y: 24, w: 139 },
+    { id: 'embed', label: 'Embeddings', sub: 'multilingual mpnet', x: 375, y: 24, w: 140 },
     { id: 'index', label: 'FAISS + BM25', sub: 'hybrid index', x: 570, y: 24, w: 125, accent: true },
     { id: 'q', label: 'Question', sub: 'chat + history', x: 20, y: 190, w: 115 },
     { id: 'ret', label: 'Hybrid retrieval', sub: 'ensemble', x: 195, y: 190, w: 125 },
@@ -119,7 +119,7 @@ export const papersDiagram: DiagramSpec = {
     { id: 'src', label: 'Source interface', sub: 'paperfetch', x: 420, y: 24, w: 140, accent: true },
     { id: 'arxiv', label: 'arXiv API', sub: '≥ 3 s between calls', x: 650, y: 24, w: 140 },
     { id: 'db', label: 'SQLite', sub: 'library · notes', x: 420, y: 186, w: 140 },
-    { id: 'pdf', label: 'PDF files', sub: 'papers/', x: 650, y: 186, w: 140 },
+    { id: 'pdf', label: 'PDF files', sub: 'papers/', x: 650, y: 105, w: 140 },
   ],
   edges: [
     { from: 'ui', to: 'api', label: 'REST' },
@@ -137,7 +137,7 @@ export const harnessDiagram: DiagramSpec = {
     { id: 'you', label: 'You', sub: '/brief "what"', x: 20, y: 105, w: 110 },
     { id: 'brief', label: 'Brief', sub: 'Stop 1 · ok', x: 185, y: 105, w: 120, accent: true },
     { id: 'plan', label: 'Plan', sub: 'OpenSpec · Stop 2', x: 360, y: 24, w: 140 },
-    { id: 'build', label: 'Build + test', sub: 'agent or Orca worker', x: 360, y: 186, w: 140, accent: true },
+    { id: 'build', label: 'Build + test', sub: 'agent or Orca worker', x: 350, y: 186, w: 160, accent: true },
     { id: 'review', label: 'Review', sub: 'code review', x: 555, y: 105, w: 115 },
     { id: 'pr', label: 'Pull request', sub: 'Stop 3 · done', x: 715, y: 105, w: 115, accent: true },
   ],

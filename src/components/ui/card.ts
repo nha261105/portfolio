@@ -1,10 +1,6 @@
 /** Base surface style shared by every card on the page. */
-export const cardClass =
-  'rounded-2xl border border-line bg-surface transition-colors duration-300';
+export const cardClass = 'rounded-2xl border border-line bg-surface shadow-card';
 
-/** Card that reacts to hover (links, interactive tiles). */
-export const cardHoverClass = 'hover:border-accent/40 hover:bg-surface-2';
-
-/** Small pill / chip used for tags and tech labels. */
+/** Small pill used for tech labels in a case study. */
 export const chipClass =
   'inline-flex items-center gap-1.5 rounded-full border border-line bg-surface-2 px-2.5 py-0.5 text-xs text-muted';

@@ -1,34 +1,28 @@
-import { motion, AnimatePresence } from 'framer-motion';
+import clsx from 'clsx';
 import { FiMoon, FiSun } from 'react-icons/fi';
-import { useTheme } from '../../hooks/useTheme';
+import { toggleTheme, useTheme } from '../../hooks/useTheme';
 import { useLang } from '../../i18n/context';
+import { iconButtonClass } from './iconButton';
 
 const ThemeToggle = () => {
-  const { theme, toggleTheme } = useTheme();
+  const isDark = useTheme() === 'dark';
   const { ui } = useLang();
-  const isDark = theme === 'dark';
+  const icon = 'absolute transition-[transform,opacity] duration-300 ease-[var(--ease)]';
 
   return (
     <button
       type="button"
-      onClick={toggleTheme}
+      onClick={(e) => {
+        // A keyboard "click" has no position: start the reveal from the button itself.
+        const box = e.currentTarget.getBoundingClientRect();
+        toggleTheme({ x: e.clientX || box.x + box.width / 2, y: e.clientY || box.y + box.height / 2 });
+      }}
       aria-label={isDark ? ui.theme.toLight : ui.theme.toDark}
-      title={isDark ? ui.theme.light : ui.theme.dark}
-      className="w-9 h-9 flex items-center justify-center rounded-xl border border-line
-                 text-muted hover:text-fg hover:border-line-strong transition-colors overflow-hidden shrink-0"
+      title={isDark ? ui.theme.toLight : ui.theme.toDark}
+      className={clsx(iconButtonClass, 'relative overflow-hidden')}
     >
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.span
-          key={theme}
-          initial={{ y: -16, opacity: 0, rotate: -90 }}
-          animate={{ y: 0, opacity: 1, rotate: 0 }}
-          exit={{ y: 16, opacity: 0, rotate: 90 }}
-          transition={{ duration: 0.2 }}
-          className="flex"
-        >
-          {isDark ? <FiMoon size={16} /> : <FiSun size={16} />}
-        </motion.span>
-      </AnimatePresence>
+      <FiMoon size={17} className={clsx(icon, !isDark && 'translate-y-6 rotate-45 opacity-0')} />
+      <FiSun size={17} className={clsx(icon, isDark && '-translate-y-6 -rotate-45 opacity-0')} />
     </button>
   );
 };

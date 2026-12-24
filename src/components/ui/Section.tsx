@@ -1,53 +1,37 @@
 import type { ReactNode } from 'react';
-import { motion } from 'framer-motion';
 import clsx from 'clsx';
 import { cardClass } from './card';
-import { easeOut } from '../../lib/motion';
+import { reveal } from '../../lib/motion';
 
 interface SectionProps {
   id: string;
   title: string;
+  /** Drawing that fills the top of the card, edge to edge */
+  banner?: ReactNode;
+  /** Solid navy card instead of the plain surface */
+  field?: boolean;
   children: ReactNode;
 }
 
-/** One content panel in the main column: title with an underline that draws in, then content. */
-const Section = ({ id, title, children }: SectionProps) => (
-  <motion.section
+/** One content panel in the main column. */
+const Section = ({ id, title, banner, field, children }: SectionProps) => (
+  <section
     id={id}
-    initial={{ opacity: 0, y: 32 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    viewport={{ once: true, amount: 0.05 }}
-    transition={{ duration: 0.6, ease: easeOut }}
-    className={clsx(cardClass, 'scroll-mt-24 px-6 py-8 sm:p-10 lg:px-12 lg:py-12')}
+    aria-labelledby={`${id}-title`}
+    className={clsx(field ? 'field on-field rounded-2xl shadow-card' : cardClass, 'scroll-mt-24')}
   >
-    <header className="mb-8 lg:mb-10">
-      <motion.h2
-        initial={{ opacity: 0, x: -12 }}
-        whileInView={{ opacity: 1, x: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5, delay: 0.1, ease: easeOut }}
-        className="text-2xl sm:text-3xl font-bold tracking-tight text-fg"
+    {banner}
+    <div className="px-5 py-8 sm:p-10 lg:px-12 lg:py-12">
+      <h2
+        id={`${id}-title`}
+        ref={reveal}
+        className={clsx('reveal mb-7 lg:mb-9 text-[1.75rem] sm:text-[2rem] leading-tight font-bold', field ? 'text-on-field' : 'text-fg')}
       >
         {title}
-      </motion.h2>
-    </header>
-    {children}
-  </motion.section>
-);
-
-export const SubHeading = ({ icon, children }: { icon: ReactNode; children: ReactNode }) => (
-  <motion.h3
-    initial={{ opacity: 0, y: 12 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    viewport={{ once: true }}
-    transition={{ duration: 0.45, ease: easeOut }}
-    className="flex items-center gap-3 text-lg sm:text-xl font-semibold text-fg mb-6"
-  >
-    <span className="text-accent flex items-center justify-center shrink-0">
-      {icon}
-    </span>
-    {children}
-  </motion.h3>
+      </h2>
+      {children}
+    </div>
+  </section>
 );
 
 export default Section;
