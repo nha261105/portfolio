@@ -19,7 +19,7 @@ const Page = () => {
   // Deep links (/#skills, /#projects/papers): the browser tries to jump before React renders, so retry once mounted.
   useEffect(() => {
     const id = window.location.hash.slice(1).split('/')[0];
-    if (id) document.getElementById(id)?.scrollIntoView();
+    if (id) document.getElementById(id)?.scrollIntoView({ behavior: 'instant' });
   }, []);
 
   return (

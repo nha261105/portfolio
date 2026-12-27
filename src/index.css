@@ -74,7 +74,7 @@
   --deep: #6283bd;
   --field-ink: #14294f;
   --field-wine: #ff9db4;
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1); /* long, soft landing */
 }
 
 @theme inline {
@@ -171,17 +171,68 @@
    Motion
 ------------------------------------------------------------------- */
 
-/* Fades in once when scrolled into view (see lib/motion.ts); stagger with style="--i: 2" */
+/* Fades in once when scrolled into view (see lib/motion.ts); stagger with style="--i: 2".
+   Inside a section card the contents wait a beat (--base) so the card lands first. */
 .reveal {
   opacity: 0;
-  transform: translateY(14px);
+  transform: translateY(20px);
   transition:
-    opacity 0.5s ease-out calc(var(--i, 0) * 60ms),
-    transform 0.6s var(--ease) calc(var(--i, 0) * 60ms);
+    opacity 0.7s ease-out calc(var(--base, 0ms) + var(--i, 0) * 90ms),
+    transform 0.95s var(--ease) calc(var(--base, 0ms) + var(--i, 0) * 90ms),
+    filter 0.7s ease-out calc(var(--base, 0ms) + var(--i, 0) * 90ms);
 }
 .reveal[data-shown] {
   opacity: 1;
   transform: none;
+  filter: none;
+}
+/* A slight blur that clears as text arrives; only where a mouse is used, to stay light on phones */
+@media (hover: hover) {
+  .reveal:not([data-shown]) {
+    filter: blur(5px);
+  }
+}
+
+/* Whole section cards glide up as they come into view */
+.reveal-card {
+  opacity: 0;
+  transform: translateY(40px) scale(0.985);
+  transition:
+    opacity 0.8s ease-out var(--card-delay, 0ms),
+    transform 1.1s var(--ease) var(--card-delay, 0ms);
+}
+.reveal-card[data-shown] {
+  opacity: 1;
+  transform: none;
+}
+.reveal-card .reveal {
+  --base: 160ms;
+}
+/* The first card is on screen at load: let it follow the intro instead of racing it */
+#about.reveal-card {
+  --card-delay: 220ms;
+}
+#about.reveal-card .reveal {
+  --base: 480ms;
+}
+
+/* Opening sequence: each piece floats in, in order (style="--d: 120ms") */
+@keyframes intro {
+  from {
+    opacity: 0;
+    transform: translateY(var(--y, 18px)) scale(var(--s, 0.985));
+    filter: blur(8px);
+  }
+}
+.intro {
+  animation: intro 1s var(--ease) var(--d, 0ms) both;
+}
+
+/* Smooth scrolling for in-page links and the back button */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 /* The timeline's line draws downwards */
@@ -202,7 +253,7 @@
   bottom: 0;
   width: var(--pill-w, 0);
   transform: translateX(var(--pill-x, 0));
-  transition: transform 0.38s var(--ease), width 0.38s var(--ease);
+  transition: transform 0.5s var(--ease), width 0.5s var(--ease);
 }
 
 @keyframes rise {
@@ -277,10 +328,10 @@
   opacity: 0;
   transform: var(--off);
   transition:
-    opacity 0.22s ease-out,
-    transform 0.36s var(--ease),
-    overlay 0.36s allow-discrete,
-    display 0.36s allow-discrete;
+    opacity 0.28s ease-out,
+    transform 0.5s var(--ease),
+    overlay 0.5s allow-discrete,
+    display 0.5s allow-discrete;
 }
 .dlg[open] {
   opacity: 1;
@@ -321,16 +372,20 @@
     transition-delay: 0s !important;
   }
   .reveal,
-  .reveal-line {
+  .reveal-line,
+  .reveal-card {
     opacity: 1;
     transform: none;
+    filter: none;
   }
 }
 
 @media print {
   .reveal,
-  .reveal-line {
+  .reveal-line,
+  .reveal-card {
     opacity: 1;
     transform: none;
+    filter: none;
   }
 }

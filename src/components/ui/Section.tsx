@@ -18,7 +18,8 @@ const Section = ({ id, title, banner, field, children }: SectionProps) => (
   <section
     id={id}
     aria-labelledby={`${id}-title`}
-    className={clsx(field ? 'field on-field rounded-2xl shadow-card' : cardClass, 'scroll-mt-24')}
+    ref={reveal}
+    className={clsx(field ? 'field on-field rounded-2xl shadow-card' : cardClass, 'reveal-card scroll-mt-24')}
   >
     {banner}
     <div className="px-5 py-8 sm:p-10 lg:px-12 lg:py-12">

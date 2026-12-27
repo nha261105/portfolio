@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import clsx from 'clsx';
 import { FiBriefcase, FiCopy, FiDownload, FiMail, FiMapPin } from 'react-icons/fi';
 import { experience, personalInfo } from '../../constants/data';
@@ -11,6 +11,9 @@ import SocialLinks from '../ui/SocialLinks';
 import LanguageToggle from './LanguageToggle';
 import SearchButton from './SearchButton';
 import ThemeToggle from './ThemeToggle';
+
+/** Delay for one step of the opening sequence (see .intro in index.css). */
+const step = (ms: number, extra?: Record<string, string>) => ({ '--d': `${ms}ms`, ...extra }) as CSSProperties;
 
 const Row = ({ icon, label, children, action }: { icon: ReactNode; label: string; children: ReactNode; action?: ReactNode }) => (
   <li className="flex items-center gap-3.5 min-w-0">
@@ -86,16 +89,17 @@ const Details = () => {
 const Sidebar = () => {
   const { ui } = useLang();
   return (
-  <aside className={clsx(cardClass, 'rise p-5 lg:p-7 lg:sticky lg:top-6 lg:max-h-[calc(100dvh-3rem)] lg:overflow-y-auto [scrollbar-width:thin]')}>
+  <aside style={step(0, { '--y': '24px' })} className={clsx(cardClass, 'intro p-5 lg:p-7 lg:sticky lg:top-6 lg:max-h-[calc(100dvh-3rem)] lg:overflow-y-auto [scrollbar-width:thin]')}>
     <div className="flex lg:flex-col items-center gap-4 lg:gap-5 lg:text-center">
       <img
         src={personalInfo.avatar}
         alt={personalInfo.name}
         width={432}
         height={432}
-        className="w-[5.5rem] h-[5.5rem] sm:w-24 sm:h-24 lg:w-36 lg:h-36 rounded-2xl lg:rounded-3xl object-cover shrink-0 ring-1 ring-line-strong"
+        style={step(140, { '--s': '0.88', '--y': '8px' })}
+        className="intro w-[5.5rem] h-[5.5rem] sm:w-24 sm:h-24 lg:w-36 lg:h-36 rounded-2xl lg:rounded-3xl object-cover shrink-0 ring-1 ring-line-strong"
       />
-      <div className="min-w-0 flex-1 lg:flex-none">
+      <div className="intro min-w-0 flex-1 lg:flex-none" style={step(240)}>
         <h1 className="text-[1.3125rem] leading-tight sm:text-2xl font-bold text-fg">{personalInfo.name}</h1>
         <p className="mt-1.5 text-[0.9375rem] text-muted">
           {personalInfo.nickname}
@@ -106,7 +110,7 @@ const Sidebar = () => {
     </div>
 
     {/* Phones: everything a recruiter needs is one tap away, nothing is folded */}
-    <div className="lg:hidden mt-5 space-y-3">
+    <div className="intro lg:hidden mt-5 space-y-3" style={step(340)}>
       <div className="flex gap-2">
         <DownloadCv className="flex-1" />
         <SocialLinks />
@@ -129,10 +133,10 @@ const Sidebar = () => {
 
     <div className="hidden lg:block">
       <div className="my-6 h-px bg-line" />
-      <Details />
+      <div className="intro" style={step(340)}><Details /></div>
       <div className="my-6 h-px bg-line" />
-      <SocialLinks className="justify-center" />
-      <DownloadCv className="mt-5" />
+      <div className="intro" style={step(440)}><SocialLinks className="justify-center" /></div>
+      <div className="intro" style={step(520)}><DownloadCv className="mt-5" /></div>
     </div>
   </aside>
   );

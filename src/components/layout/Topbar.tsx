@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import type { CSSProperties } from 'react';
 import clsx from 'clsx';
 import { sectionIds } from '../../constants/data';
 import { useActiveSection } from '../../hooks/useActiveSection';
@@ -44,7 +45,7 @@ const Topbar = () => {
   }, [active, listRef]);
 
   return (
-    <div className="sticky top-3 z-40">
+    <div className="intro sticky top-3 z-40" style={{ '--d': '120ms', '--y': '-14px', '--s': '1' } as CSSProperties}>
       <nav
         aria-label={ui.sectionsNav}
         className="flex items-center justify-between gap-2 rounded-2xl border border-line
