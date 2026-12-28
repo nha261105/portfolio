@@ -10,7 +10,7 @@ portfolio/
 │   └── icons/                    # Self-hosted brand/tech icons (coloured-icons, MIT)
 └── src/
     ├── main.tsx                  # Entry point, fonts and global CSS
-    ├── App.tsx                   # Page layout: sidebar + (topbar, sections, footer), toast, palette
+    ├── App.tsx                   # Page layout: topbar, hero, sections, footer, toast, palette
     ├── index.css                 # Tailwind, design tokens (light/dark), all motion, dialog styles
     ├── styles/icons.css          # .ci icon classes
     ├── constants/
@@ -21,21 +21,23 @@ portfolio/
     ├── assets/                   # Avatar, project screenshots, CV PDF
     ├── components/
     │   ├── layout/
-    │   │   ├── Sidebar.tsx       # Profile card (sticky on desktop, compact header on mobile)
-    │   │   ├── Topbar.tsx        # Sticky section nav with scroll-spy
+    │   │   ├── Hero.tsx          # First screen: name, one line, buttons, AI core; drifts away on scroll
+    │   │   ├── Topbar.tsx        # Floating section nav with scroll-spy; the profile folds into it
     │   │   ├── CommandPalette.tsx, SearchButton.tsx # Ctrl+K quick search
     │   │   ├── ThemeToggle.tsx, LanguageToggle.tsx, iconButton.ts
     │   │   ├── ScrollProgress.tsx
     │   │   └── Footer.tsx
-    │   ├── sections/             # About, Experience, Projects, Skills, Contact
+    │   ├── sections/             # About, Experience (+ Stats: figures that count up),
+    │   │                         # Projects (sticky deck), Skills, Contact
     │   ├── figures/
-    │   │   ├── SystemScene.tsx, SceneGlyph.tsx # Interactive drawing at the top of About
-    │   │   └── ExamDayFigure.tsx # Before / after figure in Experience
+    │   │   ├── Orb.tsx           # AI core on the first screen
+    │   │   ├── SystemScene.tsx, SceneGlyph.tsx # Interactive drawing in About
+    │   │   └── ExamDayFigure.tsx # Before / after figure in Experience (inside its details)
     │   ├── projects/
     │   │   ├── ProjectDialog.tsx # Case study (previous / next, pull down to close on phones)
     │   │   ├── ProjectFlow.tsx   # One-line pipeline under a project's name
     │   │   └── StatusBadge.tsx
-    │   └── ui/                   # Section, Timeline, Dialog, Segmented, SocialLinks, Toast,
+    │   └── ui/                   # Section, Dialog, Segmented, SocialLinks, Toast,
     │                             # RichText, ArchitectureDiagram, card.ts
     ├── hooks/
     │   ├── useTheme.ts           # Shared theme state + circular reveal (View Transitions API)
@@ -45,6 +47,8 @@ portfolio/
     │   └── useOnScreen.ts, useMediaQuery.ts, useClock.ts
     └── lib/
         ├── motion.ts             # Scroll reveal (class "reveal" + ref={reveal})
+        ├── smoothScroll.ts       # Lenis inertia scrolling (mouse and trackpad only)
+        ├── spotlight.ts          # Light that follows the mouse on cards marked .spot
         ├── store.ts              # Tiny shared store; toast.ts and palette.ts use it
         ├── actions.ts            # Copy email
         └── scroll.ts             # Smooth scroll + URL hash
@@ -52,8 +56,8 @@ portfolio/
 
 ## Design tokens
 
-Colours are CSS variables in `src/index.css` with one set per theme (`:root[data-theme="dark"]` / `[data-theme="light"]`). They are exposed to Tailwind as `bg-bg`, `bg-surface`, `bg-surface-2`, `border-line`, `text-fg`, `text-muted`, `text-subtle`, `text-accent`, `bg-accent-soft`, and so on. The palette is black / white with two colours that each have one job: navy (`--accent`) for anything interactive, current or working, and wine (`--wine`) for the problem, the "before" and what was rejected. `--field` / `--field-2` paint the solid navy areas (the drawing in About, the Contact card). To change the accent colour, edit `--accent` (and `--accent-hover`, `--accent-soft`, `--glow`) in both themes; buttons use `--cta` / `--cta-hover` / `--cta-fg`, so they can stay navy in the dark theme where the text accent is lighter.
+Colours are CSS variables in `src/index.css` with one set per theme (`:root[data-theme="dark"]` / `[data-theme="light"]`). They are exposed to Tailwind as `bg-bg`, `bg-surface`, `bg-surface-2`, `border-line`, `text-fg`, `text-muted`, `text-subtle`, `text-accent`, `bg-accent-soft`, and so on. The palette is black / white with two colours that each have one job: navy (`--accent`) for anything interactive, current or working, and wine (`--wine`) for the problem, the "before" and what was rejected. `--field` / `--field-2` paint the solid navy area of the drawing in About. Large titles use `.ink-fade` (ink to muted), and "AI Engineer" uses `.ink-ai` (blue to violet, as on the GitHub profile). To change the accent colour, edit `--accent` (and `--accent-hover`, `--accent-soft`, `--glow`) in both themes; buttons use `--cta` / `--cta-hover` / `--cta-fg`, so they can stay navy in the dark theme where the text accent is lighter.
 
 ## Fonts
 
-Bricolage Grotesque for headings, Inter for body text, JetBrains Mono for diagram labels. They are bundled with the site through Fontsource (imported in `src/main.tsx`), so no request goes to Google Fonts.
+Inter for headings (tight tracking) and body text, JetBrains Mono for labels and keywords. They are bundled with the site through Fontsource (imported in `src/main.tsx`), so no request goes to Google Fonts.
