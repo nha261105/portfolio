@@ -89,7 +89,7 @@ const Details = () => {
 const Sidebar = () => {
   const { ui } = useLang();
   return (
-  <aside style={step(0, { '--y': '24px' })} className={clsx(cardClass, 'intro p-5 lg:p-7 lg:sticky lg:top-6 lg:max-h-[calc(100dvh-3rem)] lg:overflow-y-auto [scrollbar-width:thin]')}>
+  <aside style={step(0, { '--y': '0px', '--x': '-48px', '--s': '0.96' })} className={clsx(cardClass, 'intro spot relative p-5 lg:p-7 lg:sticky lg:top-6 lg:max-h-[calc(100dvh-3rem)] lg:overflow-y-auto [scrollbar-width:thin]')}>
     <div className="flex lg:flex-col items-center gap-4 lg:gap-5 lg:text-center">
       <img
         src={personalInfo.avatar}

@@ -6,6 +6,11 @@ import '@fontsource-variable/jetbrains-mono'
 import './styles/icons.css'
 import './index.css'
 import App from './App.tsx'
+import { startSmoothScroll } from './lib/smoothScroll'
+import { startSpotlight } from './lib/spotlight'
+
+startSmoothScroll()
+startSpotlight()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
