@@ -68,7 +68,7 @@ const Stats = () => {
       <ul className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-10">
         {stats.map((stat, i) => (
           <li key={stat.label.en} ref={reveal} className="reveal border-l border-line-strong pl-5" style={{ '--i': i } as CSSProperties}>
-            <p className="stat-figure font-semibold leading-none tracking-[-0.04em] whitespace-nowrap text-[clamp(1.75rem,4.6vw,3.75rem)]">
+            <p className={`stat-figure font-semibold leading-[1.05] pb-1 tracking-[-0.04em] text-[clamp(1.75rem,4.2vw,3.5rem)] ${stat.text ? '' : 'whitespace-nowrap'}`}>
               <Figure stat={stat} />
             </p>
             <p className="mt-3 text-sm text-muted">{t(stat.label)}</p>

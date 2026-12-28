@@ -73,7 +73,7 @@ const Topbar = () => {
           'mx-auto max-w-6xl flex items-center justify-between gap-2 rounded-2xl border p-1.5',
           'transition-[background-color,border-color,box-shadow,backdrop-filter] duration-500',
           docked
-            ? 'bg-surface/85 backdrop-blur-md border-line shadow-lg shadow-black/10'
+            ? 'bg-surface/92 backdrop-blur-xl border-line shadow-lg shadow-black/10'
             : 'bg-transparent border-transparent shadow-none'
         )}
       >
