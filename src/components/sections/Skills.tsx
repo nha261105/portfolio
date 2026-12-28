@@ -11,8 +11,8 @@ import Section from '../ui/Section';
 
 /** One part of the section: a plain heading, then its content; parts are split by a hairline. */
 const Part = ({ title, children }: { title: string; children: ReactNode }) => (
-  <div ref={reveal} className="reveal py-10 first:pt-0 last:pb-0">
-    <h3 className="text-lg sm:text-xl font-semibold text-fg mb-6">{title}</h3>
+  <div ref={reveal} className="reveal grid gap-6 lg:grid-cols-[200px_minmax(0,1fr)] lg:gap-10 py-12 first:pt-0 last:pb-0">
+    <h3 className="text-sm font-medium text-subtle lg:pt-2">{title}</h3>
     {children}
   </div>
 );
@@ -126,15 +126,14 @@ const Skills = () => {
         </Part>
 
         <Part title={ui.about.beyondCode}>
-          <ul className="grid sm:grid-cols-2 gap-x-12 gap-y-8">
+          <ul className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-8">
             {interests.map((item) => (
-              <li key={item.id} className="flex gap-3.5 min-w-0">
-                <span className="w-10 h-10 rounded-xl bg-surface-2 flex items-center justify-center text-muted shrink-0">
+              <li key={item.id} className="min-w-0" title={t(item.description)}>
+                <span className="w-10 h-10 rounded-full bg-surface-2 flex items-center justify-center text-muted">
                   {item.iconClass ? <i className={`${item.iconClass} text-lg`} aria-hidden /> : <FiActivity size={17} />}
                 </span>
-                <div className="min-w-0">
+                <div className="min-w-0 mt-3">
                   <h4 className="font-medium text-fg leading-tight">{t(item.title)}</h4>
-                  <p className="text-[0.9375rem] text-muted leading-relaxed mt-1">{t(item.description)}</p>
                   {item.tags.length > 0 && (
                     <p className="flex flex-wrap gap-x-4 mt-0.5">
                       {item.tags.map((tag) => (

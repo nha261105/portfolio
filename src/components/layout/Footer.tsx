@@ -2,14 +2,16 @@ import { FiArrowUp } from 'react-icons/fi';
 import { personalInfo } from '../../constants/data';
 import { useLang } from '../../i18n/context';
 import { scrollToTop } from '../../lib/scroll';
+import { useClock } from '../../hooks/useClock';
 
 const Footer = () => {
-  const { ui } = useLang();
+  const { t, ui } = useLang();
+  const time = useClock();
 
   return (
-    <footer className="flex flex-col sm:flex-row items-center justify-between gap-2 px-2 pt-2 pb-8 text-sm text-subtle text-center">
+    <footer className="flex flex-col sm:flex-row items-center justify-between gap-2 border-t border-line pt-6 pb-10 text-sm text-subtle text-center">
       <p>
-        © {new Date().getFullYear()} {personalInfo.name} ({personalInfo.nickname}) · {ui.footer.builtWith}
+        © {new Date().getFullYear()} {personalInfo.nickname} · {t(personalInfo.location)} · {time} {ui.sidebar.localTime}
       </p>
       <button
         type="button"

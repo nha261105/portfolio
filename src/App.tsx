@@ -40,9 +40,7 @@ const Page = () => {
           <Experience />
           <Projects />
           <Skills />
-          <div className="py-10 sm:py-16">
-            <Contact />
-          </div>
+          <Contact />
         </main>
         <Footer />
       </div>

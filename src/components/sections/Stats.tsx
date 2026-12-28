@@ -45,7 +45,11 @@ const Figure = ({ stat }: { stat: Stat }) => {
     <span ref={ref} className="tabular-nums">
       {stat.text ? t(stat.text) : (
         <>
-          {stat.from !== undefined && <span className="text-subtle">{fmt(stat.from)} → </span>}
+          {stat.from !== undefined && (
+            <span className="text-subtle">
+              <s className="decoration-2">{fmt(stat.from)}</s> →{' '}
+            </span>
+          )}
           {fmt(value)}
           {stat.suffix}
         </>
@@ -59,15 +63,15 @@ const Stats = () => {
   const { t, ui } = useLang();
 
   return (
-    <div className="mb-16 sm:mb-20">
-      <p ref={reveal} className="reveal text-sm font-medium text-subtle mb-6">{ui.experience.numbers}</p>
-      <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px rounded-3xl overflow-hidden border border-line bg-line">
+    <div className="mb-20 sm:mb-28">
+      <h3 className="sr-only">{ui.experience.numbers}</h3>
+      <ul className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-10">
         {stats.map((stat, i) => (
-          <li key={stat.label.en} ref={reveal} className="reveal bg-bg p-6 sm:p-7" style={{ '--i': i } as CSSProperties}>
-            <p className="stat-figure font-display font-bold leading-none tracking-tight text-[clamp(2.5rem,5vw,3.5rem)]">
+          <li key={stat.label.en} ref={reveal} className="reveal border-l border-line-strong pl-5" style={{ '--i': i } as CSSProperties}>
+            <p className="stat-figure font-semibold leading-none tracking-[-0.04em] whitespace-nowrap text-[clamp(1.75rem,4.6vw,3.75rem)]">
               <Figure stat={stat} />
             </p>
-            <p className="mt-4 text-[0.9375rem] text-muted leading-relaxed">{t(stat.label)}</p>
+            <p className="mt-3 text-sm text-muted">{t(stat.label)}</p>
           </li>
         ))}
       </ul>

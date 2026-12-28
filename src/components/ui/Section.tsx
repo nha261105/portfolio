@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
 import clsx from 'clsx';
 import { reveal } from '../../lib/motion';
@@ -18,14 +19,18 @@ const Title = ({ id, title, field }: { id: string; title: string; field?: boolea
     id={`${id}-title`}
     ref={reveal}
     className={clsx(
-      'reveal-words font-bold leading-[1.02] tracking-tight',
-      field ? 'text-[2rem] sm:text-[2.75rem] text-on-field' : 'text-[2.5rem] sm:text-[3.25rem] lg:text-[4rem] text-fg'
+      'reveal-words font-semibold leading-[1.02]',
+      field ? 'text-[2rem] sm:text-[2.75rem] text-on-field' : 'text-[2.75rem] sm:text-[4rem] lg:text-[4.75rem] text-fg'
     )}
   >
+    {/* The space sits between the word boxes: inside an inline-block it would be dropped */}
     {title.split(' ').map((word, i) => (
-      <span key={`${i}-${word}`} className="w" style={{ '--w': i } as CSSProperties}>
-        <span>{word}</span>{' '}
-      </span>
+      <Fragment key={`${i}-${word}`}>
+        {i > 0 && ' '}
+        <span className="w" style={{ '--w': i } as CSSProperties}>
+          <span className={field ? undefined : 'ink-fade'}>{word}</span>
+        </span>
+      </Fragment>
     ))}
   </h2>
 );
@@ -45,8 +50,8 @@ const Section = ({ id, title, lead, field, children }: SectionProps) =>
       {children}
     </section>
   ) : (
-    <section id={id} aria-labelledby={`${id}-title`} className="relative scroll-mt-24 py-16 sm:py-24">
-      <div className="mb-10 sm:mb-14">
+    <section id={id} aria-labelledby={`${id}-title`} className="relative scroll-mt-24 py-20 sm:py-32">
+      <div className="mb-12 sm:mb-16">
         <Title id={id} title={title} />
         {lead && (
           <p ref={reveal} className="reveal mt-4 text-lg text-muted max-w-[46ch]" style={{ '--i': 2 } as CSSProperties}>

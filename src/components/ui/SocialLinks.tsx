@@ -19,7 +19,7 @@ const SocialLinks = ({ onField, className }: { onField?: boolean; className?: st
           aria-label={c.label}
           title={c.label}
           className={clsx(
-            'w-11 h-11 flex items-center justify-center rounded-xl border transition-[background-color,border-color,transform] duration-200 active:scale-95',
+            'w-11 h-11 flex items-center justify-center rounded-full border transition-[background-color,border-color,transform] duration-200 active:scale-95',
             onField
               ? 'border-transparent bg-white hover:bg-[var(--face)]'
               : 'border-line bg-surface-2 hover:border-accent/50 hover:bg-accent-soft'

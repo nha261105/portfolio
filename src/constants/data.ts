@@ -60,6 +60,8 @@ export interface Service {
   icon: 'server' | 'layers' | 'cpu' | 'code';
   title: L;
   description: L;
+  /** A few words shown on the page instead of the sentence */
+  keys: string[];
 }
 
 export interface ExperienceGroup {
@@ -116,6 +118,16 @@ export const personalInfo = {
 };
 
 export const about = {
+  /** Under the name on the first screen */
+  tagline: {
+    en: 'Backend systems and LLM apps that hold up in production.',
+    vi: 'Hệ thống backend và ứng dụng LLM chạy ổn trên production.',
+  } as L,
+  /** The one sentence in About */
+  short: {
+    en: 'I build backend systems and LLM applications, and I am growing into AI engineering.',
+    vi: 'Tôi xây dựng hệ thống backend và ứng dụng LLM, và đang trên đường trở thành AI Engineer.',
+  } as L,
   intro: {
     en: 'I build backend systems and LLM applications — from an exam platform built for exam-day traffic to document Q&A that respects who can read what.',
     vi: 'Tôi xây dựng hệ thống backend và ứng dụng LLM — từ nền tảng thi trực tuyến chịu được lượng truy cập ngày thi đến hệ thống hỏi đáp tài liệu tôn trọng quyền đọc của từng người.',
@@ -134,6 +146,7 @@ export const services: Service[] = [
       en: 'APIs with FastAPI and Express: auth, RBAC, caching and rate limiting that hold up in production.',
       vi: 'API với FastAPI và Express: xác thực, phân quyền, cache và rate limit chạy ổn trên production.',
     },
+    keys: ['FastAPI', 'Express', 'Auth & RBAC', 'Caching'],
   },
   {
     icon: 'layers',
@@ -142,6 +155,7 @@ export const services: Service[] = [
       en: 'Finding the bottleneck in a data flow and fixing it at the source, from query counts to proxy setup.',
       vi: 'Tìm điểm nghẽn trong luồng dữ liệu và sửa tận gốc, từ số lượng query đến cấu hình proxy.',
     },
+    keys: ['Data flows', 'Bottlenecks', 'Query cost', 'Proxies'],
   },
   {
     icon: 'cpu',
@@ -150,6 +164,7 @@ export const services: Service[] = [
       en: 'RAG over company documents with permission checks, plus local LLMs when data must stay private.',
       vi: 'RAG trên tài liệu công ty có kiểm tra quyền truy cập, và LLM chạy local khi dữ liệu cần giữ riêng tư.',
     },
+    keys: ['RAG', 'Permissions', 'pgvector', 'Local LLMs'],
   },
   {
     icon: 'code',
@@ -158,6 +173,7 @@ export const services: Service[] = [
       en: 'Spec-driven work with Claude Code: guardrails, agent skills and proposals reviewed before any code.',
       vi: 'Làm việc theo spec với Claude Code: quy tắc cho agent, agent skill và đề xuất được duyệt trước khi viết code.',
     },
+    keys: ['Claude Code', 'Spec first', 'Agent skills', 'Review gates'],
   },
 ];
 
@@ -179,21 +195,21 @@ export const stats: Stat[] = [
   {
     value: 2500,
     suffix: '+',
-    label: { en: 'automated tests on the training and exam platform', vi: 'test tự động cho nền tảng đào tạo và thi' },
+    label: { en: 'automated tests', vi: 'test tự động' },
   },
   {
     value: 1,
     from: 350,
-    label: { en: 'database load for one permission check, down from about 350 queries', vi: 'lần đọc cho một phép kiểm tra quyền, từ khoảng 350 query' },
+    label: { en: 'queries per permission check', vi: 'query cho một lần kiểm tra quyền' },
   },
   {
     value: 10000,
-    label: { en: 'examinees: the target on one 4 vCPU server', vi: 'thí sinh: mục tiêu trên một máy chủ 4 vCPU' },
+    label: { en: 'examinees on one 4 vCPU server, the target', vi: 'thí sinh trên một máy 4 vCPU, mục tiêu' },
   },
   {
     value: 0,
     text: { en: 'Same day', vi: 'Trong ngày' },
-    label: { en: 'to trace and fix mass logouts in the middle of an exam', vi: 'để tìm và sửa lỗi thí sinh bị đăng xuất hàng loạt giữa giờ thi' },
+    label: { en: 'to fix a mid-exam outage', vi: 'để sửa sự cố giữa giờ thi' },
   },
 ];
 

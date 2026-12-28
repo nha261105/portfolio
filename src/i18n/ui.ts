@@ -6,8 +6,8 @@ const en = {
   nav: { about: 'About', experience: 'Experience', projects: 'Projects', skills: 'Skills', contact: 'Contact' },
   section: { about: 'About Me', experience: 'Experience', projects: 'Projects', skills: 'Skills & Education', contact: 'Contact' },
   about: { whatIDo: "What I'm doing", beyondCode: 'Beyond code' },
-  hero: { seeProjects: 'See projects', scroll: 'Scroll' },
-  experience: { numbers: 'The work in numbers' },
+  hero: { seeProjects: 'See projects', scroll: 'Scroll', toward: 'on the way to' },
+  experience: { numbers: 'The work in numbers', details: 'Details', hide: 'Hide' },
   scene: { label: 'A request moving through the kind of system I build. Pick a part to read about it.' },
   examDay: {
     title: 'Exam day, before and after the fix',
@@ -89,8 +89,8 @@ const vi: UIStrings = {
   nav: { about: 'Giới thiệu', experience: 'Kinh nghiệm', projects: 'Dự án', skills: 'Kỹ năng', contact: 'Liên hệ' },
   section: { about: 'Giới thiệu', experience: 'Kinh nghiệm', projects: 'Dự án', skills: 'Kỹ năng & Học vấn', contact: 'Liên hệ' },
   about: { whatIDo: 'Công việc của tôi', beyondCode: 'Ngoài code' },
-  hero: { seeProjects: 'Xem dự án', scroll: 'Cuộn xuống' },
-  experience: { numbers: 'Công việc qua những con số' },
+  hero: { seeProjects: 'Xem dự án', scroll: 'Cuộn xuống', toward: 'đang tiến tới' },
+  experience: { numbers: 'Công việc qua những con số', details: 'Chi tiết', hide: 'Thu gọn' },
   scene: { label: 'Một request đi qua kiểu hệ thống tôi xây dựng. Chọn một phần để đọc thêm.' },
   examDay: {
     title: 'Giờ thi, trước và sau khi sửa',
