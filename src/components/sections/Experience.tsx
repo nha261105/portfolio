@@ -4,6 +4,7 @@ import { reveal } from '../../lib/motion';
 import ExamDayFigure from '../figures/ExamDayFigure';
 import RichText from '../ui/RichText';
 import Section from '../ui/Section';
+import Stats from './Stats';
 import { Timeline, TimelineItem } from '../ui/Timeline';
 
 const Bullets = ({ items }: { items: string[] }) => (
@@ -24,6 +25,7 @@ const Experience = () => {
 
   return (
     <Section id="experience" title={ui.section.experience}>
+      <Stats />
       <Timeline>
         {experience.map((job, i) => (
           <TimelineItem

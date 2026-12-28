@@ -10,7 +10,7 @@ export const TimelineItem = ({ title, subtitle, period, current, children }: {
   children?: ReactNode;
 }) => (
   <li className="relative pl-7 sm:pl-8 pb-12 last:pb-0">
-    <span aria-hidden className="absolute left-0 top-2 w-2.5 h-2.5 -translate-x-[5px] rounded-full bg-accent ring-4 ring-surface">
+    <span aria-hidden className="absolute left-0 top-2 w-2.5 h-2.5 -translate-x-[5px] rounded-full bg-accent ring-4 ring-bg">
       {current && <span className="ping-soft absolute inset-0 rounded-full bg-accent/50" />}
     </span>
     <div ref={reveal} className="reveal sm:flex sm:items-baseline sm:justify-between sm:gap-6">

@@ -161,6 +161,42 @@ export const services: Service[] = [
   },
 ];
 
+// ---------------------------------------------------------------- the work in numbers
+
+export interface Stat {
+  /** Final number (counts up to it) */
+  value: number;
+  /** Shown as "from → value" */
+  from?: number;
+  suffix?: string;
+  /** Words instead of a number */
+  text?: L;
+  label: L;
+}
+
+/** Large figures at the top of Experience; each one comes from a bullet in `experience` below. */
+export const stats: Stat[] = [
+  {
+    value: 2500,
+    suffix: '+',
+    label: { en: 'automated tests on the training and exam platform', vi: 'test tự động cho nền tảng đào tạo và thi' },
+  },
+  {
+    value: 1,
+    from: 350,
+    label: { en: 'database load for one permission check, down from about 350 queries', vi: 'lần đọc cho một phép kiểm tra quyền, từ khoảng 350 query' },
+  },
+  {
+    value: 10000,
+    label: { en: 'examinees: the target on one 4 vCPU server', vi: 'thí sinh: mục tiêu trên một máy chủ 4 vCPU' },
+  },
+  {
+    value: 0,
+    text: { en: 'Same day', vi: 'Trong ngày' },
+    label: { en: 'to trace and fix mass logouts in the middle of an exam', vi: 'để tìm và sửa lỗi thí sinh bị đăng xuất hàng loạt giữa giờ thi' },
+  },
+];
+
 // ---------------------------------------------------------------- resume
 
 /** Work experience — the Experience timeline is hidden while this list is empty. */

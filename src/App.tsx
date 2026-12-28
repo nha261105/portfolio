@@ -4,7 +4,7 @@ import { useLang } from './i18n/context';
 import CommandPalette from './components/layout/CommandPalette';
 import Footer from './components/layout/Footer';
 import ScrollProgress from './components/layout/ScrollProgress';
-import Sidebar from './components/layout/Sidebar';
+import Hero from './components/layout/Hero';
 import Topbar from './components/layout/Topbar';
 import About from './components/sections/About';
 import Contact from './components/sections/Contact';
@@ -32,22 +32,19 @@ const Page = () => {
       </a>
       <div aria-hidden className="page-light" />
       <ScrollProgress />
-      <div
-        className="relative mx-auto max-w-7xl px-3 sm:px-6 lg:px-8 py-3 sm:py-8 lg:py-6
-                   grid grid-cols-[minmax(0,1fr)] gap-3 sm:gap-6 lg:gap-8 xl:gap-10 lg:grid-cols-[320px_minmax(0,1fr)] items-start"
-      >
-        <Sidebar />
-        <div className="min-w-0 space-y-3 sm:space-y-6 lg:space-y-8">
-          <Topbar />
-          <main id="content" tabIndex={-1} className="space-y-4 sm:space-y-6 lg:space-y-8 outline-none">
-            <About />
-            <Experience />
-            <Projects />
-            <Skills />
+      <Topbar />
+      <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
+        <Hero />
+        <main id="content" tabIndex={-1} className="outline-none">
+          <About />
+          <Experience />
+          <Projects />
+          <Skills />
+          <div className="py-10 sm:py-16">
             <Contact />
-          </main>
-          <Footer />
-        </div>
+          </div>
+        </main>
+        <Footer />
       </div>
       <Toast />
       <CommandPalette />

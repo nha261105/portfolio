@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { CSSProperties } from 'react';
 import clsx from 'clsx';
-import { sectionIds } from '../../constants/data';
+import { personalInfo, sectionIds } from '../../constants/data';
 import { useActiveSection } from '../../hooks/useActiveSection';
 import { usePill } from '../../hooks/usePill';
 import { useLang } from '../../i18n/context';
-import { scrollToSection } from '../../lib/scroll';
+import { scrollToSection, scrollToTop } from '../../lib/scroll';
 import ThemeToggle from './ThemeToggle';
 import LanguageToggle from './LanguageToggle';
 import SearchButton from './SearchButton';
@@ -16,6 +16,27 @@ const Topbar = () => {
   const { lang, ui } = useLang();
   const listRef = usePill<HTMLUListElement>(active);
   const [fadeRight, setFadeRight] = useState(false);
+  // Once the first screen is mostly gone, the profile shrinks into this bar and the bar gets its glass.
+  const [docked, setDocked] = useState(false);
+
+  useEffect(() => {
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      setDocked(window.scrollY > window.innerHeight * 0.55);
+    };
+    const schedule = () => {
+      frame ||= requestAnimationFrame(update);
+    };
+    schedule();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+    };
+  }, []);
 
   // On narrow screens the tabs scroll sideways: fade the right edge while more tabs are hidden.
   const updateFade = useCallback(() => {
@@ -45,12 +66,38 @@ const Topbar = () => {
   }, [active, listRef]);
 
   return (
-    <div className="intro sticky top-3 z-40" style={{ '--d': '160ms', '--y': '-36px', '--s': '1' } as CSSProperties}>
+    <div className="intro fixed top-3 inset-x-0 z-40 px-3 sm:px-6" style={{ '--d': '160ms', '--y': '-36px', '--s': '1' } as CSSProperties}>
       <nav
         aria-label={ui.sectionsNav}
-        className="flex items-center justify-between gap-2 rounded-2xl border border-line
-                   bg-surface/93 backdrop-blur-md p-1.5 shadow-lg shadow-black/5"
+        className={clsx(
+          'mx-auto max-w-6xl flex items-center justify-between gap-2 rounded-2xl border p-1.5',
+          'transition-[background-color,border-color,box-shadow,backdrop-filter] duration-500',
+          docked
+            ? 'bg-surface/85 backdrop-blur-md border-line shadow-lg shadow-black/10'
+            : 'bg-transparent border-transparent shadow-none'
+        )}
       >
+        {/* The profile, folded into the bar */}
+        <div
+          className="grid shrink-0 transition-[grid-template-columns,opacity] duration-500 ease-[var(--ease)]"
+          style={{ gridTemplateColumns: docked ? '1fr' : '0fr', opacity: docked ? 1 : 0 }}
+          aria-hidden={!docked}
+        >
+          <div className="overflow-hidden min-w-0">
+            <a
+              href="#top"
+              tabIndex={docked ? 0 : -1}
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToTop();
+              }}
+              className="flex items-center gap-2.5 pl-1 pr-3 h-10 whitespace-nowrap"
+            >
+              <img src={personalInfo.avatar} alt="" width={32} height={32} className="w-8 h-8 rounded-lg object-cover ring-1 ring-line-strong" />
+              <span className="hidden md:block font-display font-semibold text-fg">{personalInfo.nickname}</span>
+            </a>
+          </div>
+        </div>
         <ul
           ref={listRef}
           onScroll={updateFade}
@@ -80,9 +127,8 @@ const Topbar = () => {
             );
           })}
         </ul>
-        {/* On phones these live in the profile card */}
-        <div className="hidden lg:flex items-center gap-1.5 shrink-0">
-          <SearchButton />
+        <div className="flex items-center gap-1.5 shrink-0">
+          <span className="hidden sm:block"><SearchButton /></span>
           <LanguageToggle />
           <ThemeToggle />
         </div>
