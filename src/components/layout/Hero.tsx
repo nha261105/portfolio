@@ -2,7 +2,7 @@ import { Fragment, useEffect, useRef } from 'react';
 import type { CSSProperties } from 'react';
 import clsx from 'clsx';
 import { FiArrowDown, FiArrowRight, FiDownload } from 'react-icons/fi';
-import { about, experience, personalInfo } from '../../constants/data';
+import { about, personalInfo } from '../../constants/data';
 import { useLang } from '../../i18n/context';
 import { scrollToSection } from '../../lib/scroll';
 import Orb from '../figures/Orb';
@@ -57,21 +57,7 @@ const Hero = () => {
 
       <div className="hero-drift relative grid gap-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] items-center">
         <div className="min-w-0">
-          <button
-            type="button"
-            onClick={() => scrollToSection('experience')}
-            className="intro inline-flex items-center gap-2.5 h-9 pl-1 pr-3.5 rounded-full border border-line bg-surface/50 backdrop-blur text-sm text-muted hover:text-fg hover:border-line-strong transition-colors"
-            style={step(0, { '--y': '10px' })}
-          >
-            <img src={personalInfo.avatar} alt="" width={28} height={28} className="w-7 h-7 rounded-full object-cover" />
-            <span aria-hidden className="relative flex w-2 h-2">
-              <span className="ping-soft absolute inset-0 rounded-full bg-emerald-500/60" />
-              <span className="relative w-2 h-2 rounded-full bg-emerald-500" />
-            </span>
-            {ui.sidebar.workingAt} {experience[0].company}
-          </button>
-
-          <h1 className="hero-name mt-7 font-semibold text-fg leading-[0.95] tracking-[-0.05em] text-[clamp(3.25rem,9vw,7rem)]">
+          <h1 className="hero-name font-semibold text-fg leading-[0.95] tracking-[-0.05em] text-[clamp(3.25rem,9vw,7rem)]">
             {nameWords.map((word, i) => (
               <Fragment key={word}>
                 {i > 0 && ' '}
@@ -84,8 +70,8 @@ const Hero = () => {
 
           <p className="intro mt-6 text-lg sm:text-2xl font-medium tracking-tight text-fg" style={step(380)}>
             {personalInfo.role}
-            <span className="text-subtle font-normal"> {ui.hero.toward} </span>
-            <span className="ink-ai">AI Engineer</span>
+            <span className="text-subtle font-normal"> · </span>
+            <span className="ink-ai">{ui.hero.focus}</span>
           </p>
           <p className="intro mt-2 text-base sm:text-lg text-muted" style={step(440)}>
             {t(about.tagline)}

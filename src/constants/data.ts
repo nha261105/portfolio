@@ -120,21 +120,21 @@ export const personalInfo = {
 export const about = {
   /** Under the name on the first screen */
   tagline: {
-    en: 'Backend systems and LLM apps that hold up in production.',
-    vi: 'Hệ thống backend và ứng dụng LLM chạy ổn trên production.',
+    en: 'I like figuring out how things work underneath.',
+    vi: 'Tôi thích tìm hiểu mọi thứ hoạt động thế nào ở bên dưới.',
   } as L,
   /** The one sentence in About */
   short: {
-    en: 'I build backend systems and LLM applications, and I am growing into AI engineering.',
-    vi: 'Tôi xây dựng hệ thống backend và ứng dụng LLM, và đang trên đường trở thành AI Engineer.',
+    en: 'I build backend systems and LLM applications, and I want to understand every change before it ships.',
+    vi: 'Tôi xây dựng hệ thống backend và ứng dụng LLM, và muốn hiểu rõ từng thay đổi trước khi đưa lên.',
   } as L,
   intro: {
-    en: 'I build backend systems and LLM applications — from an exam platform built for exam-day traffic to document Q&A that respects who can read what.',
-    vi: 'Tôi xây dựng hệ thống backend và ứng dụng LLM — từ nền tảng thi trực tuyến chịu được lượng truy cập ngày thi đến hệ thống hỏi đáp tài liệu tôn trọng quyền đọc của từng người.',
+    en: "I'm Ryan, a software engineer. I build backend systems and LLM applications, and I like figuring out how things work underneath.",
+    vi: 'Tôi là Ryan, kỹ sư phần mềm. Tôi xây dựng hệ thống backend và ứng dụng LLM, và thích tìm hiểu mọi thứ hoạt động thế nào ở bên dưới.',
   } as L,
   bio: {
-    en: 'Final-year Software Engineering student working at a startup on backend systems and LLM applications. I am drawn to system design and data flows, and growing toward AI engineering. I own features end to end, from design to deployment, and favour practical solutions that ship.',
-    vi: 'Sinh viên năm cuối ngành Kỹ thuật Phần mềm, đang làm tại một startup về hệ thống backend và ứng dụng LLM. Tôi thích thiết kế hệ thống và các luồng dữ liệu, và đang hướng tới AI engineering. Tôi nhận một tính năng từ thiết kế đến triển khai, và ưu tiên giải pháp thực tế, ra được sản phẩm.',
+    en: 'I care about how data moves through a system, why it slows down, and what breaks when many people use it at once. I use AI a lot in my work, but I want to understand every change before it ships. I learn best by building things and explaining them in simple words.',
+    vi: 'Tôi quan tâm dữ liệu đi qua hệ thống ra sao, vì sao nó chậm, và chỗ nào hỏng khi nhiều người dùng cùng lúc. Tôi dùng AI nhiều trong công việc, nhưng muốn hiểu rõ từng thay đổi trước khi đưa lên. Tôi học tốt nhất khi tự tay làm và giải thích lại bằng lời đơn giản.',
   } as L,
 };
 
@@ -223,10 +223,24 @@ export const experience: ExperienceItem[] = [
     period: { en: 'Dec 2026 – Present', vi: 'Từ 12/2026' },
     location: { en: 'Ho Chi Minh City', vi: 'TP. Hồ Chí Minh' },
     url: 'https://eonsr.com',
-    highlights: [
+    highlights: [],
+    groups: [
       {
-        en: 'Promoted to a full-time role after the internship, continuing the work below.',
-        vi: 'Được nhận chính thức sau kỳ thực tập, tiếp tục các mảng việc bên dưới.',
+        title: { en: 'Program tracking tool', vi: 'Công cụ theo dõi chương trình' },
+        sub: {
+          en: 'Backend and frontend · FastAPI, PostgreSQL, Next.js',
+          vi: 'Backend và frontend · FastAPI, PostgreSQL, Next.js',
+        },
+        items: [
+          {
+            en: 'Building a tool that scans for startup and partner programs, **uses an LLM to extract deadlines and conditions**, and emails a summary.',
+            vi: 'Đang xây dựng công cụ quét các chương trình cho startup và đối tác, **dùng LLM trích xuất hạn nộp và điều kiện**, rồi gửi email tóm tắt.',
+          },
+          {
+            en: 'Continuing the document Q&A and hospital chatbot projects below.',
+            vi: 'Tiếp tục hai dự án hỏi đáp tài liệu và chatbot bệnh viện bên dưới.',
+          },
+        ],
       },
     ],
     tech: [],
@@ -242,25 +256,25 @@ export const experience: ExperienceItem[] = [
       {
         title: { en: 'Training & exam platform', vi: 'Nền tảng đào tạo & thi' },
         sub: {
-          en: 'Sole engineer · internal LMS for a large logistics enterprise · Express/TypeScript, MongoDB, Redis',
-          vi: 'Kỹ sư duy nhất · LMS nội bộ cho một doanh nghiệp logistics lớn · Express/TypeScript, MongoDB, Redis',
+          en: 'Only engineer · for a large logistics company · Express/TypeScript, MongoDB, Redis',
+          vi: 'Kỹ sư duy nhất · cho một công ty logistics lớn · Express/TypeScript, MongoDB, Redis',
         },
         items: [
           {
-            en: 'RBAC, question banks, timed exams with auto-grading, SCORM courses and certificates, covered by **2,500+ automated tests**.',
-            vi: 'Phân quyền, ngân hàng câu hỏi, thi tính giờ có chấm tự động, khóa học SCORM và chứng chỉ, cùng **hơn 2.500 test tự động**.',
+            en: 'Built the internal training and exam platform as the only engineer.',
+            vi: 'Một mình xây dựng nền tảng đào tạo và thi nội bộ.',
           },
           {
-            en: 'Traced mass mid-exam logouts to all examinees sharing **one rate-limit bucket behind the proxy** and **fixed it the same day**, then moved password hashing off the event loop and added retries with answer backup.',
-            vi: 'Tìm ra nguyên nhân thí sinh bị đăng xuất hàng loạt giữa giờ thi là do mọi người **dùng chung một bộ đếm rate limit sau proxy** và **sửa ngay trong ngày**; sau đó chuyển việc băm mật khẩu khỏi event loop và thêm retry cùng sao lưu bài làm.',
+            en: 'Found why examinees were being logged out mid-exam (they all **shared one rate limit**) and **fixed it the same day**.',
+            vi: 'Tìm ra vì sao thí sinh bị đăng xuất giữa giờ thi (mọi người **dùng chung một rate limit**) và **sửa ngay trong ngày**.',
           },
           {
-            en: "Toward **10,000 examinees on one 4 vCPU server**: cut a **~350-query permission check to one load**, removed password hashing from token refresh, added indexes, and stopped exam APIs from exposing other examinees' data.",
-            vi: 'Hướng tới **10.000 thí sinh trên một máy chủ 4 vCPU**: giảm phép kiểm tra quyền từ **khoảng 350 query xuống một lần đọc**, bỏ băm mật khẩu khi refresh token, thêm index và chặn API thi trả về dữ liệu của thí sinh khác.',
+            en: 'Cut a permission check from **about 350 database queries to a single load**.',
+            vi: 'Giảm một phép kiểm tra quyền từ **khoảng 350 query xuống một lần đọc**.',
           },
           {
-            en: 'Moved media to **self-hosted S3** with content-addressed keys and expiring signed links; set up GitLab CI/CD and a pentest handover kit.',
-            vi: 'Chuyển media sang **S3 tự host** với key theo nội dung và link ký có hạn; dựng GitLab CI/CD và bộ tài liệu bàn giao cho pentest.',
+            en: 'Set up GitLab CI/CD and moved media files to self-hosted storage.',
+            vi: 'Dựng GitLab CI/CD và chuyển file media sang hệ thống lưu trữ tự host.',
           },
         ],
         figure: 'exam-day',
@@ -268,26 +282,23 @@ export const experience: ExperienceItem[] = [
       {
         title: { en: 'Document Q&A over SharePoint', vi: 'Hỏi đáp tài liệu trên SharePoint' },
         sub: {
-          en: 'Backend co-developer · FastAPI, PostgreSQL + pgvector',
-          vi: 'Cùng phát triển backend · FastAPI, PostgreSQL + pgvector',
+          en: 'Frontend and backend · Next.js, FastAPI, PostgreSQL + pgvector',
+          vi: 'Frontend và backend · Next.js, FastAPI, PostgreSQL + pgvector',
         },
         items: [
           {
-            en: '**Webhook-driven document sync** with delta reconciliation, **permission checks** when a source is linked, and project archival that blocks retrieval.',
-            vi: '**Đồng bộ tài liệu qua webhook** và đối soát delta, **kiểm tra quyền** khi gắn nguồn, và lưu trữ dự án chặn truy xuất.',
+            en: 'Built most of the frontend and co-developed the backend. People **only get answers from files they can access**.',
+            vi: 'Làm phần lớn frontend và cùng phát triển backend. Mỗi người **chỉ nhận câu trả lời từ file mình có quyền xem**.',
           },
         ],
       },
       {
-        title: { en: 'Working with AI', vi: 'Làm việc cùng AI' },
+        title: { en: 'Hospital Q&A chatbot', vi: 'Chatbot hỏi đáp cho bệnh viện' },
+        sub: { en: 'Backend · FastAPI, PostgreSQL', vi: 'Backend · FastAPI, PostgreSQL' },
         items: [
           {
-            en: 'Set up **spec-driven development with Claude Code** in two repositories: AGENTS.md guardrails, agent skills, and OpenSpec proposals reviewed before implementation.',
-            vi: 'Thiết lập **quy trình phát triển theo spec với Claude Code** ở hai repo: quy tắc AGENTS.md, agent skill và đề xuất OpenSpec được duyệt trước khi viết code.',
-          },
-          {
-            en: 'Contributed to hospital and e-office RAG chatbots, an LLM gateway and an internal AI playground.',
-            vi: 'Đóng góp cho chatbot RAG bệnh viện và văn phòng điện tử, một LLM gateway và một AI playground nội bộ.',
+            en: 'Worked on document sync, safety checks and deployment.',
+            vi: 'Làm phần đồng bộ tài liệu, kiểm tra an toàn và triển khai.',
           },
         ],
       },
